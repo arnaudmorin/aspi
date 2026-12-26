@@ -6,11 +6,11 @@ plugins {
 val runNumber = (System.getenv("RUN_NUMBER") ?: "1").toInt()
 
 android {
-    namespace = "fr.aspi"
+    namespace = "fr.mauricette"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "fr.aspi"
+        applicationId = "fr.mauricette"
         minSdk = 29
         targetSdk = 35
         versionCode = runNumber
@@ -20,9 +20,9 @@ android {
     signingConfigs {
         create("release") {
             storeFile = rootProject.file("keystore/release.jks")
-            storePassword = "aspiaspi"
-            keyAlias = "aspi"
-            keyPassword = "aspiaspi"
+            storePassword = "mauricette"
+            keyAlias = "mauricette"
+            keyPassword = "mauricette"
         }
     }
 

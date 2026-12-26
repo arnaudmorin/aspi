@@ -1,4 +1,4 @@
-package fr.aspi
+package fr.mauricette
 
 import android.annotation.SuppressLint
 import android.app.Activity

@@ -39,13 +39,13 @@ jobs:
         run: |
           apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/aspi-$VERSION.apk
-          "$apksigner" verify --print-certs dist/aspi-$VERSION.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/mauricette-$VERSION.apk
+          "$apksigner" verify --print-certs dist/mauricette-$VERSION.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
-          name: Aspi ${{ env.VERSION }}
+          name: Mauricette ${{ env.VERSION }}
           body: Automatic build of ${{ github.sha }}.
           files: dist/*.apk
           make_latest: true

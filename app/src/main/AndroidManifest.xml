@@ -9,7 +9,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Aspi"
+        android:theme="@style/Theme.Mauricette"
         android:usesCleartextTraffic="true">
 
         <activity

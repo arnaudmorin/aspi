@@ -1,4 +1,4 @@
-# Aspi
+# Mauricette
 
 A small Android app that opens the web page of our [Valetudo](https://valetudo.cloud) robot vacuum.
 

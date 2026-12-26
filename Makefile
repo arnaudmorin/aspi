@@ -8,9 +8,9 @@
 
 RUN_NUMBER ?= 1
 VERSION    := 1.0.$(RUN_NUMBER)
-IMAGE      := aspi-android-build
+IMAGE      := mauricette-android-build
 DIST       := $(CURDIR)/dist
-APK        := aspi-$(VERSION).apk
+APK        := mauricette-$(VERSION).apk
 
 .PHONY: apk image install clean
 
@@ -19,7 +19,7 @@ image:
 
 apk: image
 	mkdir -p $(DIST)
-	docker run --rm -v $(CURDIR):/src:ro -v $(DIST):/out -v aspi-gradle:/root/.gradle \
+	docker run --rm -v $(CURDIR):/src:ro -v $(DIST):/out -v mauricette-gradle:/root/.gradle \
 	  -e RUN_NUMBER=$(RUN_NUMBER) $(IMAGE) sh -euc '\
 	    mkdir /build; \
 	    tar -C /src -c --exclude=./local.properties --exclude=./.gradle --exclude=./.git --exclude=./dist --exclude=build . \
