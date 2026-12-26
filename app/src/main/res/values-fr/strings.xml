@@ -1,0 +1,5 @@
+<resources>
+    <string name="connecting">Recherche du robot…</string>
+    <string name="offline_title">Robot introuvable</string>
+    <string name="offline_help">Vérifiez que le téléphone est connecté au Wi-Fi de la maison et que le robot est allumé. Aspi continue d’essayer.</string>
+</resources>
