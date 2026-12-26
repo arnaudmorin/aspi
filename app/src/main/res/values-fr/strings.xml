@@ -2,4 +2,8 @@
     <string name="connecting">Recherche du robot…</string>
     <string name="offline_title">Robot introuvable</string>
     <string name="offline_help">Vérifiez que le téléphone est connecté au Wi-Fi de la maison et que le robot est allumé. Mauricette continue d’essayer.</string>
+    <string name="change_address">Changer l’adresse du robot</string>
+    <string name="address_title">Adresse IP du robot</string>
+    <string name="address_invalid">Entrez une adresse comme 192.168.1.102</string>
+    <string name="save">Enregistrer</string>
 </resources>

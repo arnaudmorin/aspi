@@ -18,8 +18,10 @@ make install RUN_NUMBER=N  # build version 1.0.N and install it over USB
 
 ## Robot address
 
-It is set in `app/src/main/res/values/strings.xml` (`robot_url`). Reserve that IP for the
-robot in the router's DHCP settings so it never changes.
+If the robot isn't found, the app offers to change its address, and remembers it.
+The default is `default_address` in `app/src/main/res/values/strings.xml`.
+
+Best is to reserve the robot's IP in the router's DHCP settings so it never changes.
 
 ## Signing key
 

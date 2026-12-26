@@ -2,17 +2,21 @@ package fr.mauricette
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.view.WindowManager
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.EditText
 import android.widget.TextView
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -21,10 +25,13 @@ import kotlin.concurrent.thread
 
 private const val TIMEOUT_MS = 4000
 private const val RETRY_MS = 3000L
+private const val ADDRESS = "address"
 
 class MainActivity : Activity() {
 
-    private val robotUrl by lazy { getString(R.string.robot_url) }
+    private lateinit var prefs: SharedPreferences
+    private val address get() = prefs.getString(ADDRESS, null) ?: getString(R.string.default_address)
+    private val robotUrl get() = "http://$address/"
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var webView: WebView
     private lateinit var statusView: View
@@ -38,11 +45,13 @@ class MainActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        prefs = getPreferences(MODE_PRIVATE)
         setContentView(R.layout.main)
         webView = findViewById(R.id.web)
         statusView = findViewById(R.id.status)
         statusTitle = findViewById(R.id.status_title)
         statusHelp = findViewById(R.id.status_help)
+        findViewById<View>(R.id.change_address).setOnClickListener { askAddress() }
 
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
@@ -77,23 +86,27 @@ class MainActivity : Activity() {
     private fun checkRobot() {
         if (checking) return
         checking = true
+        val url = robotUrl
         thread {
-            val reachable = isReachable()
+            val reachable = isReachable(url)
             runOnUiThread {
                 checking = false
-                if (started) {
-                    if (reachable) showRobot() else showOffline()
+                when {
+                    !started -> {}
+                    url != robotUrl -> checkRobot()
+                    reachable -> showRobot()
+                    else -> showOffline()
                 }
             }
         }
     }
 
-    private fun isReachable(): Boolean = try {
-        val connection = URL(robotUrl).openConnection() as HttpURLConnection
+    private fun isReachable(url: String): Boolean = try {
+        val connection = URL(url).openConnection() as HttpURLConnection
         connection.connectTimeout = TIMEOUT_MS
         connection.readTimeout = TIMEOUT_MS
         try {
-            connection.responseCode == HttpURLConnection.HTTP_OK
+            connection.getHeaderField("X-Valetudo-Version") != null
         } finally {
             connection.disconnect()
         }
@@ -107,10 +120,41 @@ class MainActivity : Activity() {
             webView.visibility = View.VISIBLE
         } else {
             pageLoaded = true
-            statusTitle.setText(R.string.connecting)
-            statusHelp.visibility = View.GONE
+            showConnecting()
             webView.loadUrl(robotUrl)
         }
+    }
+
+    private fun askAddress() {
+        val input = layoutInflater.inflate(R.layout.address, null)
+        val field = input.findViewById<EditText>(R.id.address)
+        field.setText(address)
+        field.setSelection(field.length())
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.address_title)
+            .setView(input)
+            .setPositiveButton(R.string.save, null)
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+        field.requestFocus()
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val typed = field.text.toString().trim().removePrefix("http://").trimEnd('/')
+            if (typed.matches(Regex("[A-Za-z0-9.-]+"))) {
+                prefs.edit().putString(ADDRESS, typed).apply()
+                dialog.dismiss()
+                pageLoaded = false
+                showConnecting()
+                checkRobot()
+            } else {
+                field.error = getString(R.string.address_invalid)
+            }
+        }
+    }
+
+    private fun showConnecting() {
+        statusTitle.setText(R.string.connecting)
+        statusHelp.visibility = View.GONE
     }
 
     private fun showOffline() {
