@@ -19,10 +19,11 @@
         android:padding="32dp">
 
         <ImageView
-            android:layout_width="160dp"
-            android:layout_height="160dp"
+            android:layout_width="128dp"
+            android:layout_height="128dp"
+            android:layout_marginBottom="24dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/robot" />
+            android:src="@mipmap/ic_launcher" />
 
         <TextView
             android:id="@+id/status_title"
