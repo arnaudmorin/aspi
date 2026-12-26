@@ -9,8 +9,6 @@ It only works on the home Wi-Fi. Elsewhere it says so, and connects by itself on
 In [Obtainium](https://github.com/ImranR98/Obtainium), add this repository's URL.
 Every push to `main` publishes a new signed release.
 
-If the repository is private, Obtainium also needs a GitHub token with read access to it.
-
 ## Build
 
 ```sh
@@ -25,5 +23,4 @@ robot in the router's DHCP settings so it never changes.
 
 ## Signing key
 
-`keystore/release.jks` is not in git. CI reads it from the `KEYSTORE_BASE64` secret.
-Keep a backup: without it, updates can't be installed over the existing app.
+The keystore is committed on purpose: this is a personal app.
